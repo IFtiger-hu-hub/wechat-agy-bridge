@@ -2,6 +2,15 @@
 
 把手机微信官方 **微信 ClawBot** 与本机 Linux 上的 **反重力 Agent（Antigravity CLI: agy）** 无缝连接。
 
+## 工作原理
+
+```mermaid
+flowchart LR
+    Phone["手机微信<br/>文字 / 语音 / 指令"] <-->|"官方 ClawBot 通道 & CDN"| Bridge["wechat-agy-bridge<br/>白名单校验 · 心跳推送 · 图片直传"]
+    Bridge <-->|"stream-json 事件流"| Agy["Antigravity CLI (agy)<br/>本地代码 / 终端 / Skills"]
+    Bridge -->|"截图 / /shot"| Desktop["Linux 桌面截屏<br/>原图加密回传"]
+```
+
 ## 功能特性
 
 - **双向实时交互**：在手机微信聊天框里发消息，本机 Linux 上的反重力 Agent 自动执行并回传报告。
